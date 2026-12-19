@@ -6,23 +6,36 @@ export default {
     extend: {
       colors: {
         paper: {
-          DEFAULT: '#f8fafc',
-          raised: '#ffffff',
-          ink: '#0f172a',
-          mute: '#475569',
-          line: '#e2e8f0',
+          DEFAULT: 'var(--bg)',
+          raised: 'var(--surface-card)',
+          overlay: 'var(--surface-overlay)',
+          ink: 'var(--text)',
+          mute: 'var(--text-muted)',
+          line: 'var(--border)',
         },
         night: {
-          DEFAULT: '#090b12',
-          raised: '#11141d',
-          ink: '#f8fafc',
-          mute: '#a1a1aa',
-          line: '#292d39',
+          DEFAULT: 'var(--bg)',
+          raised: 'var(--surface-card)',
+          overlay: 'var(--surface-overlay)',
+          ink: 'var(--text)',
+          mute: 'var(--text-muted)',
+          line: 'var(--border)',
         },
         copper: {
           DEFAULT: 'var(--accent)',
-          bright: 'var(--accent-bright)',
+          bright: 'var(--accent)',
         },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          active: 'var(--accent-active)',
+          subtle: 'var(--accent-subtle)',
+        },
+        success: 'var(--success)',
+        warning: 'var(--warning)',
+        error: 'var(--error)',
+        info: 'var(--info)',
+        disabled: 'var(--text-disabled)',
       },
       fontFamily: {
         display: ['Space Grotesk', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -31,6 +44,9 @@ export default {
       },
       maxWidth: {
         content: '72rem',
+      },
+      boxShadow: {
+        nav: 'var(--shadow-nav)',
       },
     },
   },

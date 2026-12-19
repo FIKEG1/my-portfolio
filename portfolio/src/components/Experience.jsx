@@ -4,8 +4,8 @@ import Section from './Section.jsx'
 import Reveal from './Reveal.jsx'
 
 const statusStyles = {
-  'In progress': 'border-amber-700 text-amber-800 dark:border-amber-300 dark:text-amber-200',
-  Completed: 'border-emerald-700 text-emerald-800 dark:border-emerald-400 dark:text-emerald-300',
+  'In progress': 'border-warning text-warning',
+  Completed: 'border-success text-success',
 }
 
 function RoadmapList({ title, Icon, items }) {

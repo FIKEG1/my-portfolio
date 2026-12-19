@@ -10,7 +10,7 @@ export default function Hero() {
       <div className="mx-auto grid max-w-content items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.2fr_0.8fr] lg:px-8 lg:py-24">
         <Reveal direction="left">
           {profile.availability && (
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-indigo-500/20 bg-indigo-500/[0.07] px-4 py-2 text-xs tracking-[0.14em] text-copper uppercase dark:border-indigo-300/25 dark:bg-indigo-400/10 dark:text-copper-bright">
+            <p className="hero-badge inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-xs tracking-[0.14em] text-copper uppercase dark:text-copper-bright">
               <span className="status-dot" aria-hidden="true" />
               {profile.availability}
             </p>

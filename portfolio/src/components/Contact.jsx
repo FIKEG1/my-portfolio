@@ -98,7 +98,7 @@ export default function Contact() {
                 aria-describedby={errors.name ? 'name-error' : undefined}
               />
               {errors.name && (
-                <p id="name-error" role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">
+                <p id="name-error" role="alert" className="mt-1 text-sm text-error">
                   {errors.name}
                 </p>
               )}
@@ -119,7 +119,7 @@ export default function Contact() {
                 aria-describedby={errors.email ? 'email-error' : undefined}
               />
               {errors.email && (
-                <p id="email-error" role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">
+                <p id="email-error" role="alert" className="mt-1 text-sm text-error">
                   {errors.email}
                 </p>
               )}
@@ -139,12 +139,12 @@ export default function Contact() {
                 aria-describedby={errors.message ? 'message-error' : undefined}
               />
               {errors.message && (
-                <p id="message-error" role="alert" className="mt-1 text-sm text-red-700 dark:text-red-400">
+                <p id="message-error" role="alert" className="mt-1 text-sm text-error">
                   {errors.message}
                 </p>
               )}
             </div>
-            <button type="submit" className="btn-primary disabled:cursor-not-allowed disabled:opacity-60" disabled={!profile.email}>
+            <button type="submit" className="btn-primary disabled:cursor-not-allowed" disabled={!profile.email}>
               <Mail size={16} aria-hidden="true" />
               {profile.email ? 'Open in email app' : 'Email not configured'}
             </button>

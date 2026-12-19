@@ -65,7 +65,7 @@ export default function Navbar({ theme, onToggleTheme }) {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 px-3 pt-3 sm:px-4">
-      <div className="mx-auto max-w-content rounded-[1.75rem] border border-paper-line/90 bg-paper-raised/90 shadow-[0_10px_36px_rgba(15,23,42,0.06)] backdrop-blur-lg dark:border-white/10 dark:bg-night/90 dark:shadow-[0_10px_36px_rgba(0,0,0,0.3)]">
+      <div className="mx-auto max-w-content rounded-[1.75rem] border border-paper-line bg-paper-overlay shadow-nav backdrop-blur-lg dark:border-night-line dark:bg-night-overlay">
         <div className="flex items-center gap-3 py-2.5 pr-3 pl-4 sm:pl-5">
           <Link
             to="/#home"

@@ -4,19 +4,87 @@
 
 :root {
   color-scheme: light;
-  --accent: #4f46e5;
-  --accent-bright: #a5b4fc;
+  --bg: #f8f5f6;
+  --surface: #fbf8f9;
+  --surface-card: #fffcfd;
+  --surface-overlay: rgb(255 252 253 / 90%);
+  --text: #241a20;
+  --text-muted: #61535a;
+  --text-disabled: #75666d;
+  --accent: #a12f61;
+  --accent-hover: #85254e;
+  --accent-active: #6b1e3e;
+  --accent-subtle: #f8e8ef;
+  --accent-rgb: 161 47 97;
+  --on-accent: #fff8fb;
+  --selection-text: #4a1a30;
+  --border: #e4d9de;
+  --control-border: #9c8a93;
+  --divider: #ede4e8;
+  --success: #236b50;
+  --warning: #855713;
+  --error: #a52d3c;
+  --info: #2d607d;
+  --grid-rgb: 36 26 32;
+  --shadow-rgb: 36 26 32;
+  --shadow-card: 0 12px 40px rgb(var(--shadow-rgb) / 5%);
+  --shadow-card-hover: 0 18px 46px rgb(var(--shadow-rgb) / 9%);
+  --shadow-nav: 0 10px 36px rgb(var(--shadow-rgb) / 8%);
 }
 
 .dark {
   color-scheme: dark;
-  --accent: #818cf8;
-  --accent-bright: #c7d2fe;
+  --bg: #171216;
+  --surface: #21191f;
+  --surface-card: #2a2027;
+  --surface-overlay: rgb(33 25 31 / 90%);
+  --text: #f7eef2;
+  --text-muted: #c4b4bc;
+  --text-disabled: #b0a0a8;
+  --accent: #f08bb3;
+  --accent-hover: #f5a5c3;
+  --accent-active: #d8759d;
+  --accent-subtle: #3c2530;
+  --accent-rgb: 240 139 179;
+  --on-accent: #2a121d;
+  --selection-text: #ffeaf2;
+  --border: #453740;
+  --control-border: #7e6b75;
+  --divider: #382d34;
+  --success: #72cca4;
+  --warning: #f0c273;
+  --error: #ff9292;
+  --info: #86c8e8;
+  --grid-rgb: 247 238 242;
+  --shadow-rgb: 12 7 10;
+  --shadow-card: 0 12px 40px rgb(var(--shadow-rgb) / 20%);
+  --shadow-card-hover: 0 18px 46px rgb(var(--shadow-rgb) / 30%);
+  --shadow-nav: 0 10px 36px rgb(var(--shadow-rgb) / 35%);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--border) var(--bg);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 0.7rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--bg);
+  border-radius: 9999px;
+  background: var(--border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-disabled);
 }
 
 a:focus-visible,
@@ -38,28 +106,23 @@ body {
 }
 
 ::selection {
-  background: #c7d2fe;
-  color: #1e1b4b;
-}
-
-.dark ::selection {
-  background: #4338ca;
-  color: #f8fafc;
+  background: var(--accent-subtle);
+  color: var(--selection-text);
 }
 
 /* Portfolio shell: faint grid behind every section. Scoped to the portfolio layout
    so the standalone demo pages (/aura, /ketari) keep their own backgrounds. */
 .site-shell {
   background-image:
-    linear-gradient(to right, rgb(15 23 42 / 3%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 3%) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--grid-rgb) / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-rgb) / 3%) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .dark .site-shell {
   background-image:
-    linear-gradient(to right, rgb(248 250 252 / 3%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(248 250 252 / 3%) 1px, transparent 1px);
+    linear-gradient(to right, rgb(var(--grid-rgb) / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--grid-rgb) / 3%) 1px, transparent 1px);
 }
 
 .skip-link {
@@ -73,14 +136,8 @@ body {
 /* Hero */
 .hero {
   background-image:
-    radial-gradient(circle at 82% 8%, rgb(79 70 229 / 9%), transparent 34rem),
-    radial-gradient(circle at 8% 92%, rgb(79 70 229 / 5%), transparent 26rem);
-}
-
-.dark .hero {
-  background-image:
-    radial-gradient(circle at 82% 8%, rgb(129 140 248 / 14%), transparent 34rem),
-    radial-gradient(circle at 8% 92%, rgb(129 140 248 / 6%), transparent 26rem);
+    radial-gradient(circle at 82% 8%, rgb(var(--accent-rgb) / 9%), transparent 34rem),
+    radial-gradient(circle at 8% 92%, rgb(var(--accent-rgb) / 5%), transparent 26rem);
 }
 
 .hero-portrait {
@@ -88,11 +145,16 @@ body {
 }
 
 .hero-portrait img {
-  box-shadow: 0 24px 70px rgb(15 23 42 / 12%);
+  box-shadow: 0 24px 70px rgb(var(--shadow-rgb) / 12%);
 }
 
 .dark .hero-portrait img {
-  box-shadow: 0 24px 70px rgb(0 0 0 / 36%);
+  box-shadow: 0 24px 70px rgb(var(--shadow-rgb) / 36%);
+}
+
+.hero-badge {
+  border-color: rgb(var(--accent-rgb) / 24%);
+  background: rgb(var(--accent-rgb) / 8%);
 }
 
 @keyframes portrait-float {
@@ -113,7 +175,7 @@ body {
   height: 0.5rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  background: #10b981;
+  background: var(--success);
 }
 
 .status-dot::after {
@@ -158,9 +220,36 @@ body {
   transform: none;
 }
 
+input[aria-invalid='true'].border-paper-line,
+select[aria-invalid='true'].border-paper-line,
+textarea[aria-invalid='true'].border-paper-line {
+  border-color: var(--error);
+}
+
+button.border-paper-line,
+a.border-paper-line,
+input.border-paper-line,
+select.border-paper-line,
+textarea.border-paper-line {
+  border-color: var(--control-border);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold tracking-wide no-underline transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold tracking-wide no-underline transition duration-200;
   }
 
   .btn:hover {
@@ -172,11 +261,38 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-copper text-paper-raised hover:bg-copper-bright hover:text-paper-ink dark:bg-copper-bright dark:text-night dark:hover:bg-copper dark:hover:text-paper-raised;
+    @apply btn;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:active {
+    background: var(--accent-active);
+  }
+
+  .btn-primary:disabled {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-disabled);
+    opacity: 1;
+    transform: none;
   }
 
   .btn-ghost {
-    @apply btn border border-paper-line bg-transparent text-paper-ink hover:border-copper hover:text-copper dark:border-night-line dark:text-night-ink dark:hover:border-copper-bright dark:hover:text-copper-bright;
+    @apply btn border bg-transparent;
+    border-color: var(--control-border);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover,
+  .btn-ghost:active {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .btn-sm {
@@ -184,15 +300,24 @@ body {
   }
 
   .text-link {
-    @apply text-copper underline decoration-transparent underline-offset-4 transition hover:decoration-current dark:text-copper-bright;
+    color: var(--accent);
+    @apply underline decoration-transparent underline-offset-4 transition hover:decoration-current;
+  }
+
+  .text-link:hover {
+    color: var(--accent-hover);
   }
 
   .eyebrow {
-    @apply text-xs tracking-wide text-copper uppercase dark:text-copper-bright;
+    @apply text-xs tracking-wide uppercase;
+    color: var(--accent);
   }
 
   .surface {
-    @apply rounded-2xl border border-paper-line bg-paper-raised shadow-[0_12px_40px_rgba(15,23,42,0.04)] dark:border-night-line dark:bg-night-raised dark:shadow-[0_12px_40px_rgba(0,0,0,0.16)];
+    @apply rounded-2xl border;
+    border-color: var(--border);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
   }
 
   article.surface {
@@ -200,12 +325,9 @@ body {
   }
 
   article.surface:hover {
-    @apply -translate-y-1 shadow-[0_18px_46px_rgba(15,23,42,0.08)] dark:shadow-[0_18px_46px_rgba(0,0,0,0.28)];
-    border-color: rgb(79 70 229 / 40%);
-  }
-
-  .dark article.surface:hover {
-    border-color: rgb(165 180 252 / 40%);
+    @apply -translate-y-1;
+    border-color: rgb(var(--accent-rgb) / 55%);
+    box-shadow: var(--shadow-card-hover);
   }
 
   .muted {

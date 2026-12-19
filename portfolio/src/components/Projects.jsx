@@ -58,8 +58,8 @@ function ProjectCard({ project }) {
         <span
           className={`mt-0.5 shrink-0 rounded-full border px-2.5 py-0.5 text-xs ${
             built
-              ? 'border-emerald-700 text-emerald-800 dark:border-emerald-400 dark:text-emerald-300'
-              : 'border-amber-700 text-amber-800 dark:border-amber-300 dark:text-amber-200'
+              ? 'border-success text-success'
+              : 'border-warning text-warning'
           }`}
         >
           {project.status}
@@ -75,7 +75,7 @@ function ProjectCard({ project }) {
           <ul className="mt-2 space-y-1.5 text-sm">
             {project.built.map((feature) => (
               <li key={feature} className="flex items-start gap-2">
-                <Check size={14} className="mt-0.5 shrink-0 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
+                <Check size={14} className="mt-0.5 shrink-0 text-success" aria-hidden="true" />
                 {feature}
               </li>
             ))}
