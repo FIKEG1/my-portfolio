@@ -1,5 +1,5 @@
 import { Award, BookOpen, Code2, ExternalLink } from 'lucide-react'
-import { journey, learningPlan } from '../data/site.js'
+import { earnedCertificates, journey, learningPlan } from '../data/site.js'
 import Section from './Section.jsx'
 import Reveal from './Reveal.jsx'
 
@@ -77,6 +77,47 @@ export default function Experience() {
       </ol>
 
       <div className="mt-16 border-t border-paper-line pt-12 dark:border-night-line">
+        <div className="mb-6">
+          <p className="eyebrow flex items-center gap-2">
+            <Award size={15} aria-hidden="true" />
+            Certificates earned
+          </p>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          {earnedCertificates.map((certificate) => (
+            <Reveal key={certificate.id}>
+              <article className="surface h-full p-3 sm:p-4">
+                <a
+                  href={certificate.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View the full-size ${certificate.name} certificate (opens in a new tab)`}
+                >
+                  <img
+                    className="w-full rounded-xl"
+                    src={certificate.image}
+                    alt={certificate.imageAlt}
+                    width={840}
+                    height={595}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div className="px-2 pt-4 pb-2">
+                  <h4 className="font-display text-lg font-semibold">{certificate.name}</h4>
+                  <p className="mt-1 text-sm muted">{certificate.type}</p>
+                  <p className="mt-2 text-sm muted">
+                    {certificate.date} · {certificate.location}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-16 border-t border-paper-line pt-12 dark:border-night-line">
         <div className="mb-8 max-w-2xl">
           <p className="eyebrow flex items-center gap-2">
             <BookOpen size={15} aria-hidden="true" />
@@ -92,7 +133,7 @@ export default function Experience() {
 
         <div className="grid gap-5 lg:grid-cols-2">
           <Reveal>
-            <RoadmapList title="Courses and certificates" Icon={Award} items={learningPlan.certificates} />
+            <RoadmapList title="Courses to complete" Icon={Award} items={learningPlan.certificates} />
           </Reveal>
           <Reveal delay={0.06}>
             <RoadmapList title="Skills to develop" Icon={Code2} items={learningPlan.skills} />

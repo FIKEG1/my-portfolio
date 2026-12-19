@@ -203,6 +203,20 @@ export const journey = [
   },
 ]
 
+export const earnedCertificates = [
+  {
+    id: 'cursor-hackathon-jimma-2026',
+    name: 'Cursor Hackathon Jimma',
+    type: 'Certificate of Participation',
+    issuer: 'Cursor Hackathon Jimma',
+    date: 'November 21–22, 2026',
+    location: 'Jimma University, Jimma, Ethiopia',
+    image: '/cursor-hackathon-jimma-certificate.png',
+    imageAlt:
+      'Certificate of Participation for Cursor Hackathon Jimma, presented to Fikadu Guye for the event held November 21–22, 2026.',
+  },
+]
+
 // Shown publicly as "What I am learning next".
 // Add status: 'In progress' or status: 'Completed' to an item to show a badge on it.
 // Items without a status are shown as plain goals. Only mark Completed when it is true.
